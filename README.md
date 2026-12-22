@@ -295,7 +295,7 @@ poetry run python scripts/fetch_onnx_models.py PP-OCRv6_small
 
 The script writes `inference.onnx` (or `det.onnx`/`rec.onnx` for v5) and `keys.txt` under `data/models/onnx/` (see [Rapid backend models (ONNX)](#rapid-backend-models-onnx)).
 
-If this step is skipped, the build still succeeds but the executable fails on the first request with `RuntimeError: OCR detection file not found: .../_internal/data/models/onnx/.../inference.onnx`.
+If this step is skipped, the build fails and no executable is produced. PyInstaller stops with `ERROR: Unable to find '.../data/models/onnx/...' when adding binary and data files.`
 
 ### Build
 
